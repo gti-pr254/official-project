@@ -1,31 +1,50 @@
-// 1. Real Email Enquiry Submission (via Web3Forms)
-document.getElementById("enquiryForm").addEventListener("submit", async function (e) {
+// Replace with your original WhatsApp number (with 91, no + or spaces) and Email
+const COMPANY_WHATSAPP = "919876543210";
+const COMPANY_EMAIL = "sales@myhitechpolymers.in";
+
+const form = document.getElementById("enquiryForm");
+const emailBtn = document.getElementById("emailBtn");
+const statusText = document.getElementById("formStatus");
+
+// Send Enquiry via WhatsApp
+form.addEventListener("submit", function (e) {
   e.preventDefault();
-  const status = document.getElementById("formStatus");
-  status.textContent = "Sending enquiry...";
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
 
-  const formData = {
-    access_key: "YOUR_ACCESS_KEY_HERE", // Web3Forms-la irundhu edutha key podunga
-    name: document.getElementById("name").value,
-    phone: document.getElementById("phone").value,
-    email: document.getElementById("email").value,
-    message: document.getElementById("message").value
-  };
+  const text = `*New Website Enquiry - Hi-Tech Polymers*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Email:* ${email}%0A*Requirement:* ${message}`;
+  window.open(`https://wa.me{COMPANY_WHATSAPP}?text=${text}`, "_blank");
 
-  try {
-    const response = await fetch("https://web3forms.com", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData)
-    });
-
-    if (response.ok) {
-      status.textContent = "Thank you! Your enquiry has been sent to our email.";
-      this.reset();
-    } else {
-      status.textContent = "Something went wrong. Please call us directly.";
-    }
-  } catch (error) {
-    status.textContent = "Network error. Please try again.";
-  }
+  statusText.textContent = "Opening WhatsApp to send your enquiry...";
+  form.reset();
 });
+
+// Send Enquiry via Email
+emailBtn.addEventListener("click", function () {
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !phone || !message) {
+    statusText.textContent = "Please fill Name, Phone, and Requirement first.";
+    return;
+  }
+
+  const subject = encodeURIComponent(`Component Enquiry from ${name}`);
+  const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\nRequirement:\n${message}`);
+  window.location.href = `mailto:${COMPANY_EMAIL}?subject=${subject}&body=${body}`;
+});
+
+// Smooth Scroll Reveal Animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
