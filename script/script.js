@@ -137,7 +137,7 @@ document.querySelectorAll(".dropdown > a").forEach((dropLink) => {
   });
 });
 // Smooth Scroll Reveal Animation
-const revealTargets = document.querySelectorAll('.section, .card, .product-card, .media-card, .cap-card, .client-box, .table-responsive');
+const revealTargets = document.querySelectorAll('.section, .card, .product-card, .media-card, .cap-card, .client-box, .client-logo-card, .table-responsive');
 revealTargets.forEach((el) => el.classList.add('reveal'));
 
 const revealObserver = new IntersectionObserver((entries) => {
@@ -149,3 +149,4 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 
 revealTargets.forEach((el) => revealObserver.observe(el));
+
