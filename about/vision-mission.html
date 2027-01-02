@@ -14,10 +14,10 @@
     .vm-title { font-size: 3.4rem; font-weight: 800; font-style: italic; line-height: 1.12; color: #0f172a; max-width: 780px; margin-bottom: 20px; }
     .vm-title span { color: #0077C8; }
     .vm-sub { font-size: 1.1rem; color: #475569; max-width: 620px; line-height: 1.7; margin-bottom: 35px; }
-    .vm-banner { width: 100%; height: 320px; border-radius: 12px; overflow: hidden; background: linear-gradient(120deg, #005A9C 0%, #0077C8 60%, #FFD200 100%); display: flex; align-items: center; justify-content: center; position: relative; }
-    .vm-banner img { width: 100%; height: 100%; object-fit: cover; opacity: 0.88; }
-    .vm-banner-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,23,42,0.72) 0%, rgba(15,23,42,0.2) 100%); display: flex; align-items: center; padding: 40px; }
-    .vm-banner-overlay h3 { color: #fff; font-size: 1.8rem; max-width: 520px; font-style: italic; }
+    .vm-banner { width: 100%; height: 300px; border-radius: 12px; overflow: hidden; background: linear-gradient(120deg, #005A9C 0%, #0077C8 65%, #FFD200 100%); display: flex; align-items: center; position: relative; }
+    .vm-banner img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+    .vm-banner-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,23,42,0.75) 0%, rgba(15,23,42,0.2) 100%); display: flex; align-items: center; padding: 40px; }
+    .vm-banner-overlay h3 { color: #fff; font-size: 1.75rem; max-width: 540px; font-style: italic; }
 
     .sec-wrap { max-width: 1200px; margin: auto; padding: 60px 5%; }
     .vm-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; margin-bottom: 55px; }
@@ -36,13 +36,12 @@
     @media(max-width: 768px) {
       .vm-cards, .values-grid { grid-template-columns: 1fr; }
       .vm-title { font-size: 2.3rem; }
-      .vm-banner { height: 220px; }
+      .vm-banner { height: 210px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-content">
       <a href="../index.html" class="logo-link"><img src="../images/logo.png" alt="Hi-Tech Logo" class="nav-logo"></a>
@@ -83,7 +82,6 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="vm-hero">
     <div class="vm-inner">
       <div class="eyebrow"><span class="line"></span> ABOUT / PURPOSE</div>
@@ -99,7 +97,6 @@
     </div>
   </section>
 
-  <!-- Vision & Mission Content Only -->
   <div class="sec-wrap">
     <div class="vm-cards">
       <div class="vm-card">
