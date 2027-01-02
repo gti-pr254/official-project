@@ -152,3 +152,56 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.08 });
 
 revealTargets.forEach((el) => revealObserver.observe(el));
+/* =========================================================
+   SMOOTH SCROLL REVEAL & CARD HOVER ANIMATIONS (ALL PAGES)
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Inject smooth animation CSS automatically
+  const animStyle = document.createElement("style");
+  animStyle.textContent = `
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fact-box, .leader-card, .vm-card, .val-item, .award-feature, .cert-box, .cap-card, .product-card, .card, .ref-metric-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    }
+    .fact-box:hover, .leader-card:hover, .vm-card:hover, .val-item:hover, .award-feature:hover, .cert-box:hover, .cap-card:hover, .product-card:hover, .card:hover, .ref-metric-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(0, 119, 200, 0.12) !important;
+    }
+  `;
+  document.head.appendChild(animStyle);
+
+  // 2. Select all sections, headings, grids & cards across all pages
+  const targets = document.querySelectorAll(
+    "section h1, section h2, .hero-desc, .vm-sub, .hero-img-box, .vm-banner, " +
+    ".fact-box, .leader-card, .vm-card, .val-item, .award-feature, .cert-box, " +
+    ".cap-card, .product-card, .card, .stat-item, .proc-step, .ref-metric-card, .enquiry-form"
+  );
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add("is-visible");
+          }, (index % 4) * 90);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  targets.forEach((el) => {
+    el.classList.add("reveal-item");
+    observer.observe(el);
+  });
+});
