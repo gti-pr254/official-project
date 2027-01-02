@@ -1084,3 +1084,10 @@ html, body {
     transform: translateX(-50%);
   }
 }
+/* Force Logo Marquee Animation Always Active */
+.logo-marquee-track {
+  display: flex !important;
+  width: max-content !important;
+  animation: scrollLogos 22s linear infinite !important;
+  will-change: transform;
+}
