@@ -58,73 +58,45 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
 
 // ==========================================
-// Certificate Viewer & Update Modal Logic
+// Certificate Viewer Modal (Read-Only for Visitors)
 // ==========================================
-let currentCertName = "";
+const CERTIFICATES = {
+  "ISO 9001:2015": "certificates/iso-9001.jpg",
+  "IATF 16949:2016": "certificates/iatf-16949.jpg"
+};
 
 function openCertModal(certName) {
-  currentCertName = certName;
   const modal = document.getElementById("certModal");
+  const titleEl = document.getElementById("certModalTitle");
+  const pdfEl = document.getElementById("certPdfView");
+  const imgEl = document.getElementById("certImageView");
+  const uploadBar = document.querySelector(".cert-upload-bar");
+
   if (!modal) return;
 
-  document.getElementById("certModalTitle").innerText = certName + " Certificate";
-  document.getElementById("certUploadStatus").innerText = "";
-  modal.style.display = "flex";
+  titleEl.innerText = certName + " Certificate";
+  if (uploadBar) uploadBar.style.display = "none"; // Hide upload/delete from visitors
 
-  const savedData = localStorage.getItem("cert_" + certName);
-  const savedType = localStorage.getItem("cert_type_" + certName);
-
-  const imgEl = document.getElementById("certImageView");
-  const pdfEl = document.getElementById("certPdfView");
-  const msgEl = document.getElementById("certEmptyMsg");
-
-  imgEl.style.display = "none";
-  pdfEl.style.display = "none";
-
-  if (savedData) {
-    msgEl.style.display = "none";
-    if (savedType === "application/pdf") {
-      pdfEl.src = savedData;
-      pdfEl.style.display = "block";
-    } else {
-      imgEl.src = savedData;
-      imgEl.style.display = "block";
-    }
-  } else {
-    msgEl.style.display = "block";
+  const filePath = CERTIFICATES[certName];
+  if (filePath && filePath.endsWith(".pdf")) {
+    imgEl.style.display = "none";
+    pdfEl.src = filePath;
+    pdfEl.style.display = "block";
+  } else if (filePath) {
+    pdfEl.style.display = "none";
+    imgEl.src = filePath;
+    imgEl.style.display = "block";
   }
+
+  modal.style.display = "flex";
 }
 
 function closeCertModal() {
   const modal = document.getElementById("certModal");
-  if (modal) {
-    modal.style.display = "none";
-  }
+  if (modal) modal.style.display = "none";
 }
 
-function updateCertificate(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-  reader.onload = function (e) {
-    const fileData = e.target.result;
-    try {
-      localStorage.setItem("cert_" + currentCertName, fileData);
-      localStorage.setItem("cert_type_" + currentCertName, file.type);
-      openCertModal(currentCertName);
-      document.getElementById("certUploadStatus").innerText = "✓ Certificate Updated!";
-    } catch (err) {
-      alert("File size romba perusa irukku! 2MB-ku kulla irukkira PDF or Image upload pannunga.");
-    }
-  };
-  reader.readAsDataURL(file);
-}
-
-// Popup veliya click panna close aagum
 window.addEventListener("click", function (e) {
   const modal = document.getElementById("certModal");
-  if (e.target === modal) {
-    closeCertModal();
-  }
+  if (e.target === modal) closeCertModal();
 });
