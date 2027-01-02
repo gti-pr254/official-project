@@ -136,3 +136,16 @@ document.querySelectorAll(".dropdown > a").forEach((dropLink) => {
     }
   });
 });
+// Smooth Scroll Reveal Animation
+const revealTargets = document.querySelectorAll('.section, .card, .product-card, .media-card, .cap-card, .client-box, .table-responsive');
+revealTargets.forEach((el) => el.classList.add('reveal'));
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+revealTargets.forEach((el) => revealObserver.observe(el));
