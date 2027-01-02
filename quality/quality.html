@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quality &amp; Certifications | Hi-Tech Polymers, Hosur</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #f8fafc; color: #0f172a; }
+
+    /* Hero Section - Arul Polymers Style */
+    .q-hero { background: #ffffff; padding: 125px 5% 60px; border-bottom: 1px solid #e2e8f0; }
+    .q-inner { max-width: 1200px; margin: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; color: #64748b; text-transform: uppercase; margin-bottom: 16px; }
+    .eyebrow span.line { width: 32px; height: 2px; background: #0077C8; display: inline-block; }
+    .q-title { font-size: 3.4rem; font-weight: 800; font-style: italic; line-height: 1.12; color: #0f172a; margin-bottom: 18px; }
+    .q-title span { color: #0077C8; }
+    .q-sub { font-size: 1.1rem; color: #475569; max-width: 640px; line-height: 1.7; margin-bottom: 28px; }
+    .btn-view-certs { display: inline-block; background: #0077C8; color: #fff; padding: 12px 24px; border-radius: 6px; font-weight: 700; text-decoration: none; transition: 0.3s; }
+    .btn-view-certs:hover { background: #005A9C; }
+
+    /* 4 Pillars Grid */
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 45px; }
+    .pillar-box { background: #f8fafc; padding: 22px; border-radius: 8px; border-top: 3px solid #FFD200; border: 1px solid #e2e8f0; border-top-width: 4px; border-top-color: #FFD200; }
+    .pillar-box h3 { font-size: 1.1rem; margin-bottom: 8px; color: #0f172a; }
+    .pillar-box p { font-size: 0.92rem; color: #475569; line-height: 1.55; }
+
+    .sec-wrap { max-width: 1200px; margin: auto; padding: 60px 5%; }
+
+    /* At a Glance Grid */
+    .glance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; margin-bottom: 70px; }
+    .glance-card { background: #fff; padding: 24px; border-radius: 10px; border-top: 4px solid #0077C8; box-shadow: 0 4px 15px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .badge-approved { display: inline-block; background: #dcfce7; color: #166534; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; width: fit-content; margin-bottom: 12px; letter-spacing: 0.5px; }
+    .glance-card h3 { font-size: 1.25rem; color: #0f172a; margin-bottom: 6px; }
+    .glance-card small { color: #64748b; font-size: 0.88rem; display: block; margin-bottom: 16px; }
+    .glance-link { color: #0077C8; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+
+    /* Detailed Certificate Sections (01 to 05) */
+    .cert-section { scroll-margin-top: 100px; background: #fff; padding: 38px; border-radius: 12px; box-shadow: 0 6px 22px rgba(0,0,0,0.04); margin-bottom: 35px; border-left: 5px solid #0077C8; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 35px; align-items: center; }
+    .cert-section.yellow-accent { border-left-color: #FFD200; }
+    .cert-section h2 { font-size: 2rem; font-style: italic; color: #0f172a; margin: 8px 0 14px; }
+    .cert-section p { color: #475569; line-height: 1.7; margin-bottom: 16px; }
+    .spec-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .spec-pill { background: #f1f5f9; color: #0f172a; padding: 6px 12px; border-radius: 5px; font-size: 0.85rem; font-weight: 600; }
+
+    .pdf-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 24px; text-align: center; }
+    .pdf-card .doc-tag { background: #0077C8; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 4px; display: inline-block; margin-bottom: 10px; }
+    .pdf-card h4 { font-size: 1.15rem; margin-bottom: 6px; color: #0f172a; }
+    .pdf-card code { display: block; color: #64748b; font-size: 0.85rem; margin-bottom: 16px; }
+    .btn-preview { background: #0f172a; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.9rem; transition: 0.25s; }
+    .btn-preview:hover { background: #0077C8; }
+
+    /* Enquiry Strip */
+    .enquiry-banner { background: linear-gradient(135deg, #005A9C 0%, #0077C8 100%); color: #fff; padding: 45px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 50px; border-bottom: 5px solid #FFD200; }
+    .enquiry-banner h2 { font-size: 1.9rem; font-style: italic; margin-bottom: 6px; }
+    .btn-enq-white { background: #FFD200; color: #0f172a; padding: 14px 26px; border-radius: 6px; font-weight: 800; text-decoration: none; }
+
+    @media(max-width: 768px) {
+      .pillars-grid, .cert-section { grid-template-columns: 1fr; }
+      .q-title { font-size: 2.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../index.html" class="logo-link"><img src="../images/logo.png" alt="Hi-Tech Logo" class="nav-logo"></a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li class="dropdown">
+            <a href="../about/the-company.html">About Us <span class="arrow">⌄</span></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-header">&mdash; ABOUT US</li>
+              <li><a href="../about/the-company.html">The Company</a></li>
+              <li><a href="../about/vision-mission.html">Vision &amp; Mission</a></li>
+              <li><a href="../about/awards-recognition.html">Award &amp; Recognition</a></li>
+            </ul>
+          </li>
+          <li><a href="../index.html#capabilities">Capabilities</a></li>
+          <li class="dropdown">
+            <a href="../index.html#products">Products <span class="arrow">⌄</span></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-header">&mdash; PRODUCTS</li>
+              <li><a href="../index.html#products">Automobile <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">Mining <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">Potable Water <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">Aerospace &amp; Defence</a></li>
+              <li><a href="../index.html#products">Oil &amp; Gas</a></li>
+              <li><a href="../index.html#products">Agriculture <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">ATM Rubber Parts</a></li>
+              <li><a href="../index.html#products">Plastic Parts</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="quality.html" class="active">Quality <span class="arrow">⌄</span></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-header">&mdash; QUALITY</li>
+              <li><a href="#iatf">IATF</a></li>
+              <li><a href="#wras">WRAS</a></li>
+              <li><a href="#bis">BIS Licence</a></li>
+              <li><a href="#iso">ISO</a></li>
+              <li><a href="#en">EN</a></li>
+            </ul>
+          </li>
+          <li><a href="../index.html#clients">Clients</a></li>
+          <li class="mobile-only-cta"><a href="../index.html#contact" class="btn-discuss-mobile">Discuss a Requirement &rarr;</a></li>
+        </ul>
+      </nav>
+      <a href="../index.html#contact" class="btn-discuss">Discuss a Requirement &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="q-hero">
+    <div class="q-inner">
+      <div class="eyebrow"><span class="line"></span> QUALITY &amp; CERTIFICATIONS</div>
+      <h1 class="q-title">Certified quality.<br><span>Proven confidence.</span></h1>
+      <p class="q-sub">Hi-Tech Polymers follows quality-driven manufacturing systems, in-house laboratory validation, and certified processes for demanding automotive and industrial applications.</p>
+      <a href="#certificates-overview" class="btn-view-certs">View Certificates &darr;</a>
+
+      <div class="pillars-grid">
+        <div class="pillar-box">
+          <h3>Quality Systems</h3>
+          <p>Certified management systems across both Hosur manufacturing units.</p>
+        </div>
+        <div class="pillar-box">
+          <h3>Process Discipline</h3>
+          <p>Strict quality checks from polymer compounding to final moulding.</p>
+        </div>
+        <div class="pillar-box">
+          <h3>Consistency</h3>
+          <p>Batch-level rheometer, tensile, and hardness traceability for every lot.</p>
+        </div>
+        <div class="pillar-box">
+          <h3>Certification</h3>
+          <p>IATF 16949, ISO 9001, WRAS, BIS Licence, and EN Standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="sec-wrap" id="certificates-overview">
+    <div class="eyebrow"><span class="line"></span> CERTIFICATES</div>
+    <h2 style="font-size:2rem; margin-bottom:25px;">Our certifications at a glance.</h2>
+
+    <div class="glance-grid">
+      <div class="glance-card">
+        <div>
+          <span class="badge-approved">✔ APPROVED</span>
+          <h3>IATF 16949</h3>
+          <small>Automotive Quality Management</small>
+        </div>
+        <a href="#iatf" class="glance-link">View Certificate &rarr;</a>
+      </div>
+
+      <div class="glance-card">
+        <div>
+          <span class="badge-approved">✔ APPROVED</span>
+          <h3>ISO 9001:2015</h3>
+          <small>Quality Management System</small>
+        </div>
+        <a href="#iso" class="glance-link">View Certificate &rarr;</a>
+      </div>
+
+      <div class="glance-card">
+        <div>
