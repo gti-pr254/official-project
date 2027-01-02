@@ -49,14 +49,14 @@ if (emailBtn) {
 }
 
 // ==========================================
-// Certificate Viewer Modal (Read-Only for Visitors)
+// Certificate Viewer Modal (Read-Only PDF Viewer)
 // ==========================================
 const CERTIFICATES = {
-  "ISO 9001:2015": "certificates/iso-9001.jpg",
-  "IATF 16949:2016": "certificates/iatf-16949.jpg",
-  "WRAS Approval": "certificates/wras.jpg",
-  "BIS Licence": "certificates/bis.jpg",
-  "EN Standards": "certificates/en.jpg"
+  "ISO 9001:2015": "certificates/iso-9001.pdf",
+  "IATF 16949:2016": "certificates/iatf-16949.pdf",
+  "WRAS Approval": "certificates/wras-approval.pdf",
+  "BIS Licence": "certificates/bis-licence.pdf",
+  "EN Standards": "certificates/en-standards.pdf"
 };
 
 function openCertModal(certName) {
@@ -69,12 +69,22 @@ function openCertModal(certName) {
 
   titleEl.innerText = certName + " Certificate";
 
-  const filePath = CERTIFICATES[certName];
-  if (filePath && filePath.endsWith(".pdf")) {
+  let filePath = CERTIFICATES[certName];
+  if (!filePath) return;
+
+  // Automatically adjust relative path when opened from subfolders like /about/ or /quality/
+  const isSubPage = window.location.pathname.includes("/about/") ||
+                    window.location.pathname.includes("/quality/") ||
+                    window.location.pathname.includes("/products/");
+  if (isSubPage && !filePath.startsWith("../")) {
+    filePath = "../" + filePath;
+  }
+
+  if (filePath.toLowerCase().endsWith(".pdf")) {
     imgEl.style.display = "none";
-    pdfEl.src = filePath;
+    pdfEl.src = filePath + "#toolbar=0";
     pdfEl.style.display = "block";
-  } else if (filePath) {
+  } else {
     pdfEl.style.display = "none";
     imgEl.src = filePath;
     imgEl.style.display = "block";
@@ -85,6 +95,8 @@ function openCertModal(certName) {
 
 function closeCertModal() {
   const modal = document.getElementById("certModal");
+  const pdfEl = document.getElementById("certPdfView");
+  if (pdfEl) pdfEl.src = "";
   if (modal) modal.style.display = "none";
 }
 
@@ -136,27 +148,11 @@ document.querySelectorAll(".dropdown > a").forEach((dropLink) => {
     }
   });
 });
-// Smooth Scroll Reveal Animation (All Sections & Cards)
-const revealTargets = document.querySelectorAll(
-  '.section, .card, .product-card, .prod-card, .media-card, .cap-card, .capability-card, .client-box, .client-logo-card, .stat-item, .fact-box, .proc-step, .ref-metric-card, .ref-showcase-box, .about-highlight-card, .map-box, .enquiry-form'
-);
 
-revealTargets.forEach((el) => el.classList.add('reveal'));
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.08 });
-
-revealTargets.forEach((el) => revealObserver.observe(el));
-/* =========================================================
-   SMOOTH SCROLL REVEAL & CARD HOVER ANIMATIONS (ALL PAGES)
-   ========================================================= */
+// =========================================================
+// SMOOTH SCROLL REVEAL & CARD HOVER ANIMATIONS (ALL PAGES)
+// =========================================================
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Inject smooth animation CSS automatically
   const animStyle = document.createElement("style");
   animStyle.textContent = `
     .reveal-item {
@@ -169,21 +165,21 @@ document.addEventListener("DOMContentLoaded", () => {
       opacity: 1;
       transform: translateY(0);
     }
-    .fact-box, .leader-card, .vm-card, .val-item, .award-feature, .cert-box, .cap-card, .product-card, .card, .ref-metric-card {
+    .fact-box, .leader-card, .vm-card, .val-item, .award-feature, .cert-box, .cap-card, .product-card, .card, .ref-metric-card, .cert-link-card, .lab-box, .prod-box {
       transition: transform 0.3s ease, box-shadow 0.3s ease !important;
     }
-    .fact-box:hover, .leader-card:hover, .vm-card:hover, .val-item:hover, .award-feature:hover, .cert-box:hover, .cap-card:hover, .product-card:hover, .card:hover, .ref-metric-card:hover {
+    .fact-box:hover, .leader-card:hover, .vm-card:hover, .val-item:hover, .award-feature:hover, .cert-box:hover, .cap-card:hover, .product-card:hover, .card:hover, .ref-metric-card:hover, .cert-link-card:hover, .lab-box:hover, .prod-box:hover {
       transform: translateY(-6px);
       box-shadow: 0 14px 30px rgba(0, 119, 200, 0.12) !important;
     }
   `;
   document.head.appendChild(animStyle);
 
-  // 2. Select all sections, headings, grids & cards across all pages
   const targets = document.querySelectorAll(
     "section h1, section h2, .hero-desc, .vm-sub, .hero-img-box, .vm-banner, " +
     ".fact-box, .leader-card, .vm-card, .val-item, .award-feature, .cert-box, " +
-    ".cap-card, .product-card, .card, .stat-item, .proc-step, .ref-metric-card, .enquiry-form"
+    ".cap-card, .product-card, .card, .stat-item, .proc-step, .ref-metric-card, " +
+    ".enquiry-form, .cert-link-card, .lab-box, .prod-box"
   );
 
   const observer = new IntersectionObserver(
@@ -197,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
 
   targets.forEach((el) => {
