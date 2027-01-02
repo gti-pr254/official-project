@@ -820,3 +820,160 @@ html, body {
   opacity: 1;
   transform: translateY(0);
 }
+/* Reference Style: Who We Are Section */
+.about-ref-section {
+  background-color: #ffffff;
+  background-image: linear-gradient(#f1f5f9 1px, transparent 1px), linear-gradient(90deg, #f1f5f9 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.about-ref-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 54px;
+  align-items: center;
+}
+
+.ref-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.ref-line {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background-color: #0284C7;
+}
+
+.ref-headline {
+  font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+  line-height: 1.12;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+.ref-bold {
+  font-weight: 900;
+  color: #0C4A6E;
+}
+
+.ref-muted {
+  font-weight: 700;
+  color: #64748b;
+}
+
+.ref-showcase-box {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  background: linear-gradient(135deg, #071936 0%, #0F2D5C 100%);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 30px rgba(12, 74, 110, 0.16);
+}
+
+.ref-showcase-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.ref-showcase-caption {
+  position: absolute;
+  bottom: 14px;
+  left: 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: #e2e8f0;
+  text-transform: uppercase;
+}
+
+.ref-lead-text {
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: #334155;
+  margin-bottom: 30px;
+}
+
+.ref-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.ref-metric-card {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 20px 22px;
+  border-radius: 6px;
+}
+
+.ref-metric-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: #64748b;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.ref-metric-value {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #0C4A6E;
+  line-height: 1.35;
+}
+
+.ref-cert-text {
+  font-size: 0.98rem;
+  letter-spacing: 0.3px;
+}
+
+.ref-loc-text {
+  font-size: 1.08rem;
+}
+
+.btn-discover {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #0C4A6E;
+  border: 1.5px solid #CBD5E1;
+  padding: 13px 24px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.btn-discover:hover {
+  border-color: #0284C7;
+  color: #0284C7;
+  background-color: #F0F9FF;
+}
+
+@media (max-width: 768px) {
+  .about-ref-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ref-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
