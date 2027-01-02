@@ -136,7 +136,6 @@ document.querySelectorAll(".dropdown > a").forEach((dropLink) => {
     }
   });
 });
-// Smooth Scroll Reveal Animation
 // Smooth Scroll Reveal Animation (All Sections & Cards)
 const revealTargets = document.querySelectorAll(
   '.section, .card, .product-card, .prod-card, .media-card, .cap-card, .capability-card, .client-box, .client-logo-card, .stat-item, .fact-box, .proc-step, .ref-metric-card, .ref-showcase-box, .about-highlight-card, .map-box, .enquiry-form'

@@ -1020,3 +1020,67 @@ html, body {
   color: #0C4A6E;
   font-weight: 700;
 }
+/* Infinite Logo Marquee Animation (Arul Polymers Style) */
+.logo-marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  padding: 24px 0;
+  margin-top: 20px;
+  position: relative;
+  background: #ffffff;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 32px;
+  animation: scrollLogos 26s linear infinite;
+}
+
+.logo-marquee-wrapper:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 20px 28px;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.marquee-item:hover {
+  transform: translateY(-4px);
+  border-color: #0284C7;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
+}
+
+.marquee-item img {
+  height: 54px;
+  max-width: 165px;
+  width: auto;
+  object-fit: contain;
+}
+
+.marquee-item span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0C4A6E;
+}
+
+@keyframes scrollLogos {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
