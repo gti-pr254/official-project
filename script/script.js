@@ -137,7 +137,11 @@ document.querySelectorAll(".dropdown > a").forEach((dropLink) => {
   });
 });
 // Smooth Scroll Reveal Animation
-const revealTargets = document.querySelectorAll('.section, .card, .product-card, .media-card, .cap-card, .client-box, .client-logo-card, .table-responsive');
+// Smooth Scroll Reveal Animation (All Sections & Cards)
+const revealTargets = document.querySelectorAll(
+  '.section, .card, .product-card, .prod-card, .media-card, .cap-card, .capability-card, .client-box, .client-logo-card, .stat-item, .fact-box, .proc-step, .ref-metric-card, .ref-showcase-box, .about-highlight-card, .map-box, .enquiry-form'
+);
+
 revealTargets.forEach((el) => el.classList.add('reveal'));
 
 const revealObserver = new IntersectionObserver((entries) => {
@@ -146,7 +150,6 @@ const revealObserver = new IntersectionObserver((entries) => {
       entry.target.classList.add('visible');
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.08 });
 
 revealTargets.forEach((el) => revealObserver.observe(el));
-
