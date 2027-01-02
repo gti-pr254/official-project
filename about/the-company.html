@@ -3,136 +3,137 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Company | HI-TECH Precision Elastomers</title>
+  <title>The Company | Hi-Tech Polymers, Hosur</title>
+  <link rel="stylesheet" href="../css/style.css">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { color: #1e293b; background: #f8fafc; line-height: 1.6; }
-    
-    /* Navbar */
-    header { background: #FFD200; padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.08); flex-wrap: wrap; }
-    .logo img { height: 42px; display: block; }
-    .menu-toggle { display: none; background: none; border: 2px solid #0f172a; font-size: 1.4rem; padding: 2px 10px; border-radius: 4px; cursor: pointer; color: #0f172a; }
-    nav ul { list-style: none; display: flex; gap: 25px; align-items: center; }
-    nav a { text-decoration: none; color: #0f172a; font-weight: 600; font-size: 0.95rem; }
-    nav a:hover, nav a.active { color: #0077C8; }
-    .btn-cta { background: #0077C8; color: #fff; padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    body { background: #f8fafc; color: #0f172a; }
+    .sub-hero { background: #ffffff; padding: 125px 5% 65px; border-bottom: 1px solid #e2e8f0; }
+    .sub-hero-grid { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 45px; align-items: center; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; color: #64748b; text-transform: uppercase; margin-bottom: 18px; }
+    .eyebrow span.line { width: 32px; height: 2px; background: #0077C8; display: inline-block; }
+    .hero-italic-title { font-size: 3.4rem; font-weight: 800; font-style: italic; line-height: 1.12; color: #0f172a; margin-bottom: 22px; }
+    .hero-italic-title span { color: #0077C8; }
+    .hero-desc { font-size: 1.08rem; color: #475569; max-width: 540px; line-height: 1.7; }
+    .hero-img-box { background: #f1f5f9; border-radius: 12px; padding: 24px; text-align: center; border: 1px solid #e2e8f0; }
+    .hero-img-box img { max-width: 100%; max-height: 330px; object-fit: contain; border-radius: 8px; }
 
-    /* Hero Banner */
-    .page-hero { background: linear-gradient(135deg, #0077C8 0%, #005A9C 100%); color: #fff; padding: 65px 5%; }
-    .badge { background: #fff; color: #0f172a; padding: 5px 14px; font-size: 0.8rem; font-weight: 700; border-radius: 3px; display: inline-block; margin-bottom: 15px; letter-spacing: 1px; }
-    .page-hero h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 15px; line-height: 1.2; }
-    .page-hero p { max-width: 650px; font-size: 1.05rem; opacity: 0.95; }
+    .sec-wrap { max-width: 1200px; margin: auto; padding: 60px 5%; }
+    .facts-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 60px; }
+    .fact-box { background: #fff; padding: 24px; border-radius: 8px; border-top: 4px solid #FFD200; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+    .fact-box small { color: #64748b; font-weight: 700; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; }
+    .fact-box strong { display: block; font-size: 1.45rem; color: #0077C8; margin-top: 6px; }
 
-    /* Stats Bar */
-    .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); background: #fff; margin: -30px 5% 40px; padding: 22px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); gap: 20px; }
-    .stat-item h4 { font-size: 0.78rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
-    .stat-item p { font-size: 1.2rem; font-weight: 700; color: #0077C8; margin-top: 4px; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-bottom: 60px; }
+    .story-grid h2 { font-size: 2rem; margin-bottom: 16px; color: #0f172a; }
+    .story-grid p { color: #475569; margin-bottom: 15px; line-height: 1.75; }
+    .leader-card { background: #fff; padding: 30px; border-radius: 10px; border-left: 5px solid #0077C8; box-shadow: 0 6px 20px rgba(0,0,0,0.05); }
 
-    /* Content Sections */
-    .container { padding: 30px 5%; max-width: 1200px; margin: auto; }
-    .section-tag { color: #0077C8; font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; display: block; }
-    h2 { font-size: 1.9rem; margin-bottom: 20px; color: #0f172a; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; margin-bottom: 55px; }
-    .card { background: #fff; padding: 28px; border-radius: 8px; border-left: 5px solid #FFD200; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
-    .quote { font-style: italic; font-size: 1.1rem; color: #0077C8; font-weight: 600; margin-top: 15px; }
+    .clients-box { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 24px; align-items: center; }
+    .clients-box img { max-width: 110px; max-height: 50px; margin: auto; display: block; object-fit: contain; }
 
-    /* Journey & Infrastructure Grid (2x2 Balanced) */
-    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 55px; }
-    .info-card { background: #fff; padding: 25px; border-radius: 8px; border-top: 3px solid #0077C8; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
-    .step-badge { font-weight: 800; color: #FFD200; background: #0f172a; padding: 3px 10px; border-radius: 3px; font-size: 0.8rem; }
-    .info-card h3 { margin: 12px 0 6px; font-size: 1.15rem; color: #0f172a; }
-
-    /* Clients Grid */
-    .clients-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px; align-items: center; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
-    .clients-grid img { max-width: 105px; max-height: 50px; margin: auto; display: block; object-fit: contain; }
-
-    /* Footer */
-    footer { background: #0f172a; color: #cbd5e1; padding: 35px 5%; text-align: center; margin-top: 50px; font-size: 0.95rem; }
-
-    /* Mobile Responsive Styles */
     @media(max-width: 768px) {
-      .menu-toggle { display: block; }
-      nav { width: 100%; display: none; margin-top: 15px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 10px; }
-      nav.open { display: block; }
-      nav ul { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .btn-cta { display: none; }
-      .grid-2, .grid-4 { grid-template-columns: 1fr; }
-      .page-hero { padding: 45px 5%; }
-      .page-hero h1 { font-size: 1.9rem; }
-      .stats-bar { margin-top: -20px; padding: 18px; }
+      .sub-hero-grid, .story-grid { grid-template-columns: 1fr; }
+      .facts-strip { grid-template-columns: repeat(2, 1fr); }
+      .hero-italic-title { font-size: 2.3rem; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <a href="../index.html" class="logo"><img src="../images/logo.png" alt="HI-TECH Precision Elastomers"></a>
-    <button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('open')">☰</button>
-    <nav id="navMenu">
-      <ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="the-company.html" class="active">The Company</a></li>
-        <li><a href="vision-mission.html">Vision & Mission</a></li>
-        <li><a href="awards-recognition.html">Award & Recognition</a></li>
-        <li><a href="../index.html#contact" style="color:#0077C8;">Discuss a Requirement →</a></li>
-      </ul>
-    </nav>
-    <a href="../index.html#contact" class="btn-cta">Discuss a Requirement →</a>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../index.html" class="logo-link"><img src="../images/logo.png" alt="Hi-Tech Logo" class="nav-logo"></a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li class="dropdown">
+            <a href="the-company.html" class="active">About Us <span class="arrow">⌄</span></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-header">&mdash; ABOUT US</li>
+              <li><a href="the-company.html">The Company</a></li>
+              <li><a href="vision-mission.html">Vision &amp; Mission</a></li>
+              <li><a href="awards-recognition.html">Award &amp; Recognition</a></li>
+            </ul>
+          </li>
+          <li><a href="../index.html#capabilities">Capabilities</a></li>
+          <li class="dropdown">
+            <a href="../index.html#products">Products <span class="arrow">⌄</span></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-header">&mdash; PRODUCTS</li>
+              <li><a href="../index.html#products">Automobile <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">Mining <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">Potable Water <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">Aerospace &amp; Defence</a></li>
+              <li><a href="../index.html#products">Oil &amp; Gas</a></li>
+              <li><a href="../index.html#products">Agriculture <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">ATM Rubber Parts</a></li>
+              <li><a href="../index.html#products">Plastic Parts</a></li>
+            </ul>
+          </li>
+          <li><a href="../index.html#quality">Quality</a></li>
+          <li><a href="../index.html#clients">Clients</a></li>
+          <li class="mobile-only-cta"><a href="../index.html#contact" class="btn-discuss-mobile">Discuss a Requirement &rarr;</a></li>
+        </ul>
+      </nav>
+      <a href="../index.html#contact" class="btn-discuss">Discuss a Requirement &rarr;</a>
+    </div>
   </header>
 
-  <section class="page-hero">
-    <span class="badge">ABOUT US • THE COMPANY</span>
-    <h1>Built on Precision. Engineered into Motion.</h1>
-    <p>A leading manufacturer of specialized rubber and precision elastomer components, serving automotive and industrial sectors from Hosur since 2013.</p>
+  <!-- Hero Section -->
+  <section class="sub-hero">
+    <div class="sub-hero-grid">
+      <div>
+        <div class="eyebrow"><span class="line"></span> ABOUT / THE COMPANY</div>
+        <h1 class="hero-italic-title">Built on rubber.<br><span>Driven by precision.</span></h1>
+        <p class="hero-desc">A leading name in the manufacture of specialized rubber and precision elastomer components — serving automotive, industrial, and critical engineering sectors from Hosur since 2013.</p>
+      </div>
+      <div class="hero-img-box">
+        <img src="../images/about-part.jpg" alt="Hi-Tech Polymers Precision Rubber Components">
+      </div>
+    </div>
   </section>
 
-  <div class="stats-bar">
-    <div class="stat-item"><h4>Established</h4><p>2013</p></div>
-    <div class="stat-item"><h4>Manufacturing Base</h4><p>Hosur, Tamil Nadu</p></div>
-    <div class="stat-item"><h4>Production Units</h4><p>02 Units</p></div>
-    <div class="stat-item"><h4>Core Sectors</h4><p>08 Industries</p></div>
-  </div>
+  <!-- Company Details Only -->
+  <div class="sec-wrap">
+    <div class="facts-strip">
+      <div class="fact-box"><small>Established</small><strong>2013</strong></div>
+      <div class="fact-box"><small>Location</small><strong>Hosur, TN</strong></div>
+      <div class="fact-box"><small>Manufacturing Units</small><strong>02 Plants</strong></div>
+      <div class="fact-box"><small>Core Industries</small><strong>08 Sectors</strong></div>
+    </div>
 
-  <div class="container">
-    <div class="grid-2">
+    <div class="story-grid">
       <div>
-        <span class="section-tag">01 / COMPANY STORY</span>
-        <h2>Engineering with purpose. Leading with precision.</h2>
-        <p>Founded in 2013 in Hosur, Hi-Tech Polymers has grown into a trusted partner for custom-engineered elastomer and rubber-to-metal bonded solutions. We combine advanced polymer compounding, precision tooling, and rigorous testing to deliver dependable performance.</p>
-        <p class="quote">“Precision is built into every elastomer component we deliver.”</p>
+        <div class="eyebrow"><span class="line"></span> COMPANY PROFILE</div>
+        <h2>Engineering dependability into every component.</h2>
+        <p>Established in 2013 in Hosur's industrial corridor, <strong>Hi-Tech Polymers</strong> specializes in custom-moulded elastomers, rubber-to-metal bonded parts, and high-performance polymer components.</p>
+        <p>With dedicated in-house compounding, CAD tooling support, and batch-level quality validation, we partner with OEMs and Tier-1 manufacturers who demand zero-defect consistency.</p>
       </div>
-      <div class="card">
-        <h3>Leadership & Commitment</h3>
-        <p style="margin-top:10px;">Our leadership drives continuous innovation, strict dimensional accuracy, and long-term partnerships with OEM and Tier-1 clients across India and global markets.</p>
+      <div class="leader-card">
+        <h3>Leadership &amp; Engineering Focus</h3>
+        <p style="margin-top:12px;">Our leadership team brings deep expertise in polymer chemistry and precision moulding — ensuring every component meets strict dimensional tolerances and international standards.</p>
       </div>
     </div>
 
-    <span class="section-tag">02 / OUR JOURNEY & INFRASTRUCTURE</span>
-    <h2>Growth Built on Engineering Discipline</h2>
-    <div class="grid-4">
-      <div class="info-card"><span class="step-badge">2013 • INCEPTION</span><h3>Founded in Hosur</h3><p>Started operations in Hosur's industrial hub focusing on custom-moulded precision rubber components.</p></div>
-      <div class="info-card"><span class="step-badge">INFRASTRUCTURE</span><h3>02 Manufacturing Units</h3><p>Equipped with modern compression & transfer moulding presses and in-house tooling support.</p></div>
-      <div class="info-card"><span class="step-badge">TESTING & R&D</span><h3>In-House Quality Lab</h3><p>Dedicated rheometer, tensile, hardness, and aging testing facilities for batch-level validation.</p></div>
-      <div class="info-card"><span class="step-badge">GLOBAL STANDARDS</span><h3>Certified Excellence</h3><p>Compliant with ISO 9001, IATF 16949, WRAS, BIS, and EN standards across critical sectors.</p></div>
-    </div>
-
-    <span class="section-tag">03 / TRUSTED BY INDUSTRY LEADERS</span>
-    <h2>Our Esteemed Clients</h2>
-    <div class="clients-grid">
-      <img src="../images/client-tata.png" alt="Tata">
-      <img src="../images/client-ge.png" alt="GE">
+    <div class="eyebrow"><span class="line"></span> TRUSTED PARTNERS</div>
+    <h2 style="margin-bottom:20px;">Esteemed Clients</h2>
+    <div class="clients-box">
+      <img src="../images/client-tata.png" alt="Tata Electronics">
+      <img src="../images/client-ge.png" alt="General Electric">
       <img src="../images/client-cat.png" alt="Caterpillar">
-      <img src="../images/client-british.png" alt="British">
+      <img src="../images/client-british.png" alt="British Engines">
       <img src="../images/client-mersen.png" alt="Mersen">
-      <img src="../images/client-roop.png" alt="Roop">
-      <img src="../images/client-jayashree.png" alt="Jayashree">
+      <img src="../images/client-roop.png" alt="Roop Polymers">
+      <img src="../images/client-jayashree.png" alt="Jayashree Polymers">
       <img src="../images/client-ttk.png" alt="TTK Prestige">
     </div>
   </div>
 
   <footer>
-    <p>© 2027 Hi-Tech Polymers | Established 2013 • Hosur, Tamil Nadu, India.</p>
+    <div class="container">&copy; 2027 Hi-Tech Polymers, Hosur. All Rights Reserved.</div>
   </footer>
-
+  <script src="../script/script.js"></script>
 </body>
 </html>

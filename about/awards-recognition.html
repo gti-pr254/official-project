@@ -3,78 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Award & Recognition | HI-TECH Precision Elastomers</title>
+  <title>Award &amp; Recognition | Hi-Tech Polymers, Hosur</title>
+  <link rel="stylesheet" href="../css/style.css">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { color: #1e293b; background: #f8fafc; line-height: 1.6; }
-    header { background: #FFD200; padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-    .logo img { height: 42px; display: block; }
-    nav ul { list-style: none; display: flex; gap: 25px; }
-    nav a { text-decoration: none; color: #0f172a; font-weight: 600; font-size: 0.95rem; }
-    nav a:hover, nav a.active { color: #0077C8; }
-    .btn-cta { background: #0077C8; color: #fff; padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    
-    .page-hero { background: linear-gradient(135deg, #0077C8 0%, #005A9C 100%); color: #fff; padding: 65px 5%; }
-    .badge { background: #FFD200; color: #0f172a; padding: 5px 14px; font-size: 0.8rem; font-weight: 700; border-radius: 3px; display: inline-block; }
-    .page-hero h1 { font-size: 2.6rem; font-weight: 800; margin-top: 14px; }
-    
-    .container { padding: 50px 5%; max-width: 1150px; margin: auto; }
-    .section-tag { color: #0077C8; font-weight: 700; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; display: block; }
-    .award-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 25px; margin-top: 20px; }
-    .award-card { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-bottom: 4px solid #FFD200; }
-    .year { color: #0077C8; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.5px; }
-    .award-card h3 { margin: 10px 0; font-size: 1.25rem; color: #0f172a; }
-    
-    footer { background: #0f172a; color: #cbd5e1; padding: 40px 5%; text-align: center; margin-top: 50px; }
-    @media(max-width: 768px) { .page-hero h1 { font-size: 2rem; } }
+    body { background: #f8fafc; color: #0f172a; }
+    .aw-hero { background: #ffffff; padding: 125px 5% 50px; border-bottom: 1px solid #e2e8f0; }
+    .aw-inner { max-width: 1200px; margin: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; color: #64748b; text-transform: uppercase; margin-bottom: 16px; }
+    .eyebrow span.line { width: 32px; height: 2px; background: #0077C8; display: inline-block; }
+    .aw-title { font-size: 3.4rem; font-weight: 800; font-style: italic; color: #0f172a; margin-bottom: 22px; }
+    .aw-title span { color: #0077C8; }
+    .year-tags { display: flex; align-items: center; gap: 14px; font-weight: 700; color: #64748b; font-size: 0.95rem; }
+    .year-tags span.active-yr { color: #0077C8; }
+
+    .sec-wrap { max-width: 1200px; margin: auto; padding: 60px 5%; }
+    .award-feature { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 45px; align-items: center; background: #fff; padding: 35px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); margin-bottom: 50px; border-left: 5px solid #FFD200; }
+    .award-photo { background: #0f172a; border-radius: 8px; overflow: hidden; min-height: 280px; display: flex; align-items: center; justify-content: center; color: #fff; padding: 25px; text-align: center; }
+    .award-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+    .award-meta h2 { font-size: 2rem; font-style: italic; color: #0f172a; margin: 12px 0 24px; line-height: 1.25; }
+    .meta-row { margin-bottom: 16px; }
+    .meta-row small { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; color: #64748b; text-transform: uppercase; }
+    .meta-row strong { font-size: 1.05rem; color: #0f172a; }
+
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .cert-box { background: #fff; padding: 24px; border-radius: 8px; border-top: 4px solid #0077C8; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .cert-box h4 { color: #0077C8; font-size: 1.15rem; margin-bottom: 6px; }
+    .cert-box p { font-size: 0.92rem; color: #475569; }
+
+    @media(max-width: 768px) {
+      .award-feature { grid-template-columns: 1fr; padding: 22px; }
+      .aw-title { font-size: 2.3rem; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <a href="../index.html" class="logo"><img src="../images/logo.png" alt="HI-TECH Precision Elastomers"></a>
-    <nav>
-      <ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="the-company.html">The Company</a></li>
-        <li><a href="vision-mission.html">Vision & Mission</a></li>
-        <li><a href="awards-recognition.html" class="active">Award & Recognition</a></li>
-      </ul>
-    </nav>
-    <a href="../index.html#contact" class="btn-cta">Discuss a Requirement →</a>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../index.html" class="logo-link"><img src="../images/logo.png" alt="Hi-Tech Logo" class="nav-logo"></a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li class="dropdown">
+            <a href="the-company.html" class="active">About Us <span class="arrow">⌄</span></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-header">&mdash; ABOUT US</li>
+              <li><a href="the-company.html">The Company</a></li>
+              <li><a href="vision-mission.html">Vision &amp; Mission</a></li>
+              <li><a href="awards-recognition.html">Award &amp; Recognition</a></li>
+            </ul>
+          </li>
+          <li><a href="../index.html#capabilities">Capabilities</a></li>
+          <li class="dropdown">
+            <a href="../index.html#products">Products <span class="arrow">⌄</span></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-header">&mdash; PRODUCTS</li>
+              <li><a href="../index.html#products">Automobile <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">Mining <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">Potable Water <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">Aerospace &amp; Defence</a></li>
+              <li><a href="../index.html#products">Oil &amp; Gas</a></li>
+              <li><a href="../index.html#products">Agriculture <span class="sub-arrow">&rsaquo;</span></a></li>
+              <li><a href="../index.html#products">ATM Rubber Parts</a></li>
+              <li><a href="../index.html#products">Plastic Parts</a></li>
+            </ul>
+          </li>
+          <li><a href="../index.html#quality">Quality</a></li>
+          <li><a href="../index.html#clients">Clients</a></li>
+          <li class="mobile-only-cta"><a href="../index.html#contact" class="btn-discuss-mobile">Discuss a Requirement &rarr;</a></li>
+        </ul>
+      </nav>
+      <a href="../index.html#contact" class="btn-discuss">Discuss a Requirement &rarr;</a>
+    </div>
   </header>
 
-  <section class="page-hero">
-    <span class="badge">ABOUT US</span>
-    <h1>Award & Recognition</h1>
+  <!-- Hero Section -->
+  <section class="aw-hero">
+    <div class="aw-inner">
+      <div class="eyebrow"><span class="line"></span> ABOUT US</div>
+      <h1 class="aw-title">Award &amp; <span>Recognition.</span></h1>
+      <div class="year-tags">
+        <span style="width:28px; height:2px; background:#0077C8; display:inline-block;"></span>
+        <span>2013–2024</span>
+        <span>&middot;</span>
+        <span class="active-yr">2025–2026</span>
+      </div>
+    </div>
   </section>
 
-  <div class="container">
-    <span class="section-tag">CERTIFICATIONS & MILESTONES</span>
-    <h2>Our Quality & Industry Recognitions</h2>
-    <div class="award-grid">
-      <div class="award-card">
-        <span class="year">QUALITY MANAGEMENT</span>
-        <h3>ISO 9001:2015 Certified</h3>
-        <p>Certified for maintaining international quality management standards in custom rubber and elastomer manufacturing.</p>
+  <!-- Awards & Recognition Content Only -->
+  <div class="sec-wrap">
+    <div class="award-feature">
+      <div class="award-photo">
+        <!-- Unga award event photo iruntha images/award-event.jpg nu podunga -->
+        <img src="../images/award-event.jpg" alt="Hi-Tech Polymers Excellence Recognition" onerror="this.style.display='none'; this.parentElement.innerHTML='<div><span style=\'color:#FFD200; font-weight:700; letter-spacing:2px;\'>EXCELLENCE IN MANUFACTURING</span><h3 style=\'margin-top:10px; font-size:1.5rem;\'>HI-TECH POLYMERS, HOSUR</h3></div>';">
       </div>
-      <div class="award-card">
-        <span class="year">VENDOR EXCELLENCE</span>
-        <h3>Best Quality Supplier Recognition</h3>
-        <p>Appreciated by leading OEM & Tier-1 clients for zero-defect supply and consistent on-time delivery performance.</p>
+      <div class="award-meta">
+        <div class="eyebrow"><span class="line"></span> INDUSTRY RECOGNITION</div>
+        <h2>Excellence in Precision Elastomer Manufacturing</h2>
+        <div class="meta-row">
+          <small>Recognition</small>
+          <strong>OEM Vendor Quality &amp; Delivery Excellence</strong>
+        </div>
+        <div class="meta-row">
+          <small>Location</small>
+          <strong>Hosur Industrial Hub, Tamil Nadu</strong>
+        </div>
+        <div class="meta-row">
+          <small>Year</small>
+          <strong>2025–2026</strong>
+        </div>
       </div>
-      <div class="award-card">
-        <span class="year">ESTABLISHED 2013</span>
-        <h3>10+ Years of Engineering Excellence</h3>
-        <p>Successfully delivering high-precision elastomer components from our Hosur manufacturing facility since 2013.</p>
-      </div>
+    </div>
+
+    <div class="eyebrow"><span class="line"></span> GLOBAL ACCREDITATIONS</div>
+    <h2 style="margin-bottom:22px;">Quality Certifications &amp; Standards</h2>
+    <div class="cert-grid">
+      <div class="cert-box"><h4>IATF 16949:2016</h4><p>Automotive Quality Management System compliance for OEM supply.</p></div>
+      <div class="cert-box"><h4>ISO 9001:2015</h4><p>Certified end-to-end manufacturing and process quality system.</p></div>
+      <div class="cert-box"><h4>WRAS Approval</h4><p>Approved elastomer compounds for potable water applications.</p></div>
+      <div class="cert-box"><h4>BIS &amp; EN Standards</h4><p>Verified compliance with Indian and European industrial norms.</p></div>
     </div>
   </div>
 
   <footer>
-    <p>© 2027 HI-TECH Precision Elastomers | Established 2013 • Hosur, Tamil Nadu, India.</p>
+    <div class="container">&copy; 2027 Hi-Tech Polymers, Hosur. All Rights Reserved.</div>
   </footer>
-
+  <script src="../script/script.js"></script>
 </body>
 </html>
-
